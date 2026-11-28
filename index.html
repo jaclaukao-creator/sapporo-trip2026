@@ -189,8 +189,11 @@
     <i data-lucide="siren" class="w-5 h-5 text-brand"></i>緊急資訊
   </h2>
   <div class="bg-white rounded-2xl p-4 shadow-sm text-sm space-y-2">
-    <p><b>航班 yoyo：</b>星宇 去 JX850 12/3 09:20→14:05、回 JX851 12/9 15:20→19:05（哩程換）</p>
+    <p class="text-xs text-gray-500 mb-1">✈️ 四人班機（依 12/3 出發時間排序）・皆 桃園T1 ⇄ 新千歲機場國際線航廈</p>
+    <p><b>航班 玉萍：</b>越捷 去 VZ570 12/3 05:40→10:25（回程航班待補）</p>
     <p><b>航班 高高：</b>亞航 去 FD242 12/3 07:30→12:00、回 FD243 12/9 14:00→17:55</p>
+    <p><b>航班 阿靜：</b>華航 去 CI130 12/3 08:35→13:20、回 CI131 12/9 14:40→18:15</p>
+    <p><b>航班 yoyo：</b>星宇 去 JX850 12/3 09:20→14:05、回 JX851 12/9 15:20→19:05（哩程換）</p>
     <p><b>報警：</b>110（警察）／ 119（火災・救護車）</p>
     <p><b>台北駐札幌辦事處：</b>+81-11-222-2930</p>
   </div>
@@ -443,7 +446,7 @@ const tripDaysData = {
       { title: "錦園泡湯", sub: "和室泡湯暖身", key: "d1_onsen" },
     ],
     activities: [
-      { time:"~13:00", icon:"plane",     title:"抵達新千歲空港",        sub:"星宇14:05／亞航12:00，入境領行李", category:"交通" },
+      { time:"~14:00", icon:"plane",     title:"抵達新千歲空港",        sub:"抵達：玉萍10:25・高高12:00・阿靜13:20・yoyo14:05，入境領行李後集合", category:"交通" },
       { time:"14:00", icon:"train-front", title:"JR 直奔小樽",          sub:"快速エアポート約1h16(¥1,910)", category:"交通" },
       { time:"16:00", icon:"hotel",     title:"入住 小樽「錦園」",      sub:"和室三人房・庭園景，放行李", category:"住宿", map:"小樽 錦園 旅館" },
       { time:"17:00", icon:"waves",     title:"小樽運河散步",         sub:"夜晚瓦斯燈雪景｜點我看介紹＋小探索", category:"景點", opt:false },
@@ -577,7 +580,7 @@ const tripDaysData = {
       { time:"11:00", icon:"train",     title:"JR 前往新千歲機場",     sub:"約37分(¥1,150)", category:"交通" },
       { time:"11:45", icon:"utensils",  title:"機場午餐：拉麵道場",     sub:"點我看 3 家推薦", category:"餐飲", dining:"d7_lunch", opt:false },
       { time:"12:30", icon:"gift",      title:"新千歲機場 掃貨",       sub:"點我看介紹＋小探索(Royce、哆啦A夢)", category:"景點", opt:false },
-      { time:"14:00", icon:"plane",     title:"新千歲 → 桃園",        sub:"亞航14:00／星宇15:20，依你的班機", category:"交通" },
+      { time:"14:00", icon:"plane",     title:"新千歲 → 桃園",        sub:"回程：高高14:00・阿靜14:40・yoyo15:20（玉萍待補），依你的班機提前到機場", category:"交通" },
     ]
   }
 };
