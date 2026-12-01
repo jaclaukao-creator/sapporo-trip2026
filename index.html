@@ -105,6 +105,7 @@
       <button id="top-tab-alt"        class="top-nav-item px-3 py-3 whitespace-nowrap" onclick="switchMainTab('alt')">備選</button>
       <button id="top-tab-japanese"   class="top-nav-item px-3 py-3 whitespace-nowrap" onclick="switchMainTab('japanese')">保命日語</button>
       <button id="top-tab-shopping"   class="top-nav-item px-3 py-3 whitespace-nowrap" onclick="switchMainTab('shopping')">必買</button>
+      <button id="top-tab-bosai"      class="top-nav-item px-3 py-3 whitespace-nowrap" onclick="switchMainTab('bosai')">防災</button>
       <button id="top-tab-accounting" class="top-nav-item px-3 py-3 whitespace-nowrap" onclick="switchMainTab('accounting')">分帳</button>
     </nav>
   </div>
@@ -129,15 +130,12 @@
   </div>
 
   <!-- 旅程資訊卡 -->
-  <div class="grid grid-cols-3 gap-3 mt-4">
+  <div class="grid grid-cols-2 gap-3 mt-4">
     <div class="bg-white rounded-2xl p-3 text-center shadow-sm">
       <p class="text-2xl font-bold text-brand">7</p><p class="text-xs text-gray-500">天 6 夜</p>
     </div>
     <div class="bg-white rounded-2xl p-3 text-center shadow-sm">
       <p class="text-2xl font-bold text-brand">4</p><p class="text-xs text-gray-500">位團員</p>
-    </div>
-    <div class="bg-white rounded-2xl p-3 text-center shadow-sm">
-      <p class="text-2xl font-bold text-brand">約¥13萬</p><p class="text-xs text-gray-500">每人預算</p>
     </div>
   </div>
 
@@ -161,21 +159,6 @@
     <p><b class="text-brandDark">穿搭：</b>洋蔥式＋<b>羽絨大衣</b>、發熱衣、手套毛帽圍巾；室內暖氣很強，方便穿脫。</p>
     <p><b class="text-brandDark">最重要：</b>一雙<b>防滑雪靴</b>！札幌人行道結冰很滑，一般鞋容易跌倒；暖暖包多帶。</p>
     <p><b class="text-brandDark">提醒：</b>冬天日照短、約16:00天就黑，景點早點出發；空氣乾，護唇＋乳液必備。</p>
-  </div>
-
-  <!-- 總預算明細 -->
-  <h2 class="font-serif text-xl font-bold mt-6 mb-2 flex items-center gap-2">
-    <i data-lucide="piggy-bank" class="w-5 h-5 text-brand"></i>預算明細（每人・估算）
-  </h2>
-  <div class="bg-white rounded-2xl p-4 shadow-sm text-sm">
-    <div class="flex justify-between py-1"><span>✈️ 機票 桃園⇄新千歲</span><span class="font-semibold">哩程／亞航 NT$0~13,000</span></div>
-    <div class="flex justify-between py-1"><span>🏨 住宿 6 晚（2人一室分攤）</span><span class="font-semibold">¥42,000~66,000</span></div>
-    <div class="flex justify-between py-1"><span>🚃 當地交通・餐飲・景點（7天）</span><span class="font-semibold">約 ¥55,000</span></div>
-    <div class="flex justify-between py-1"><span>🛍️ 伴手禮・購物（自由）</span><span class="font-semibold">¥10,000~25,000</span></div>
-    <div class="flex justify-between pt-3 mt-2 border-t border-[#DCE4EA] text-brandDark">
-      <span class="font-bold">預估總計</span><span class="font-bold">約 ¥12萬~16萬＋機票</span>
-    </div>
-    <p class="text-xs text-gray-400 mt-3">※ 冬季北海道住宿偏高、JR特急日行程較貴；yoyo用哩程、高高搭亞航，機票落差大。金額抓大概，方便估錢用。</p>
   </div>
 
   <!-- 出發前檢查清單（勾選狀態存在瀏覽器裡） -->
@@ -331,6 +314,153 @@
 <!-- ============================================================= -->
 <!-- 分頁 5：分帳（Firebase 即時共用）                               -->
 <!-- ============================================================= -->
+<!-- ========================= 防災・職人・消防參觀 ========================= -->
+<section id="view-bosai" class="main-view">
+  <h2 class="font-serif text-2xl font-bold mt-5 mb-1">防災・職人・消防 🚒</h2>
+  <p class="text-sm text-gray-500 mb-3">給做 EMT／消防培訓的團員延伸安排：防災體驗館、消防單位、職人工具與救援裝備採買。每項都附地圖・資料・影片。</p>
+
+  <div class="bg-white rounded-2xl p-4 shadow-sm text-sm leading-relaxed border-l-4 border-brand mb-4">
+    <p><b class="text-brandDark">檔期小提醒：</b>「札幌市民防災センター」你們行程中只有 <b>12/8（週二）休館</b>，其餘天（12/3–12/7、12/9）都正常開館可免費體驗。札幌會議中心這期間<b>沒有</b>防災/醫療展（大型防災展「緊急消防援助隊PR展」12/11 才開、你們已離開），不需為展覽特地過去。</p>
+  </div>
+
+  <!-- A 防災體驗・消防單位 -->
+  <h3 class="font-serif text-lg font-bold text-brandDark mt-5 mb-2">🚒 防災體驗・消防單位</h3>
+  <div class="space-y-3">
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">札幌市民防災センター<span class="text-[10px] bg-brand/10 text-brandDark px-2 py-0.5 rounded-full ml-1">免費・最推薦</span></p>
+      <p class="text-xs text-gray-500 mt-1">東西線「南郷7丁目」駅步行5分（白石消防署隔壁）。震度7地震・濃煙逃生・暴風體驗＋初期滅火訓練，還有退役消防車／救急車展示，EMT 團員能直接看日本救護裝備與教具設計。9:30–16:30／週二休。</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/札幌市民防災センター" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://www.city.sapporo.jp/shobo/tenji/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">🔗 資料</a>
+        <a href="https://www.youtube.com/results?search_query=札幌市民防災センター" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">札幌市中央消防署・消防局本部</p>
+      <p class="text-xs text-gray-500 mt-1">南4西10、薄野／大通旁，交通極方便。市中心核心出勤據點，外圍常見都市型消防車・雲梯車・高規格救急車；無出勤時禮貌詢問，常可在1樓拿防災手冊／貼紙。（外部觀察為主）</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/札幌市中央消防署" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://www.city.sapporo.jp/shobo/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">🔗 資料</a>
+        <a href="https://www.youtube.com/results?search_query=札幌市消防局+救急車" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">札幌市消防學校</p>
+      <p class="text-xs text-gray-500 mt-1">西区八軒，<b>就在 WORKMAN 八軒店附近</b>。培訓消防員與救急救命士（日版高級 EMT），有高層救助訓練塔與模擬災害訓練場；屬內部機構不可自由進入，但逛 WORKMAN 時能看到訓練塔與隊員操練。</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/札幌市消防学校" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://www.city.sapporo.jp/shobo/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">🔗 資料</a>
+        <a href="https://www.youtube.com/results?search_query=札幌市消防学校+訓練" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">北海道消防學校</p>
+      <p class="text-xs text-gray-500 mt-1">江別市（札幌東鄰）。全道隊員訓練基地，規模更大，含雪地救助・廣域災害應變等寒帶救災設施；公家學校，僅公務／預約參訪，不對觀光客自由開放。</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/北海道消防学校" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://www.youtube.com/results?search_query=北海道消防学校" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">札幌會議中心（札幌コンベンションセンター）</p>
+      <p class="text-xs text-gray-500 mt-1">東西線「東札幌」駅步行8–10分（與防災中心同線、差2站）。常辦救急醫學會・防災學術研討會；<b>你們這期間無防災/醫療展</b>（只有 12/4 建築軟體論壇、12/9 音響器材展），列此供參考，遇公開展覽再順遊。</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/札幌コンベンションセンター" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://www.sora-scc.jp/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">🔗 資料</a>
+        <a href="https://www.youtube.com/results?search_query=札幌コンベンションセンター" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- B 職人工具・工作服 -->
+  <h3 class="font-serif text-lg font-bold text-brandDark mt-6 mb-2">🧰 職人工具・工作服（可專程搭車）</h3>
+  <div class="space-y-3">
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">WORKMAN Plus 札幌八軒</p>
+      <p class="text-xs text-gray-500 mt-1">JR「八軒」駅步行8分（離市中心最快、就在消防學校旁）。防水防風・難燃作業服、抗刺穿安全鞋／雪地防滑靴、機能手套、工具腰包；台灣無代理、價格親民耐操。早 7:00 開。</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/ワークマンプラス%20札幌八軒店" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://www.workman.co.jp/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">🔗 資料</a>
+        <a href="https://www.youtube.com/results?search_query=ワークマン+防寒+作業服" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">WORKMAN Plus 札幌三穂</p>
+      <p class="text-xs text-gray-500 mt-1">東区北20東、近東豐線「元町」或「北13条東」。結合職人作業服與高機能戶外服；防寒褲、發熱背心、專業工作手套選擇多。</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/ワークマンプラス%20札幌三穂店" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://www.workman.co.jp/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">🔗 資料</a>
+        <a href="https://www.youtube.com/results?search_query=ワークマン+作業服" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">JOYFUL AK 屯田店</p>
+      <p class="text-xs text-gray-500 mt-1">北海道最大級大型居家修繕賣場（麻生／太平站轉公車或計程車約10分，可逛半天）。整排長期保存非常食・簡易馬桶・手搖/太陽能防災收音機・防傾倒固定器；獨立「資材館」賣職人電動工具・發電機・鋼頭安全鞋。</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/ジョイフルエーケー%20屯田店" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://www.joyfulak.co.jp/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">🔗 資料</a>
+        <a href="https://www.youtube.com/results?search_query=ジョイフルAK+屯田" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">DCM 発寒追分通店</p>
+      <p class="text-xs text-gray-500 mt-1">西区発寒、北海道常見大型 Home Center。防災救急箱・避難背包組・折疊雪鏟・車用脫困板，各類五金手工具非常齊全。</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/DCM%20発寒追分通店" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://www.dcm-hc.co.jp/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">🔗 資料</a>
+        <a href="https://www.youtube.com/results?search_query=DCM+ホームセンター+防災" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- C 戶外・救援・防災裝備選物 -->
+  <h3 class="font-serif text-lg font-bold text-brandDark mt-6 mb-2">⛑️ 戶外・救援・防災裝備選物</h3>
+  <div class="space-y-3">
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">秀岳荘 北大店<span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full ml-1">週一公休</span></p>
+      <p class="text-xs text-gray-500 mt-1">地下鐵「北12条」駅步行3分（北大旁）。北海道最老、4層樓登山專業店，可免税。雪地救援・攀岩繩索・高流明頭燈・淨水器・求生口糧，裝備達山難救助級，樣品超豐富。</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/秀岳荘%20北大店" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://www.shugakuso.com/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">🔗 資料</a>
+        <a href="https://www.youtube.com/results?search_query=秀岳荘+北大店" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">Montbell サッポロファクトリー店</p>
+      <p class="text-xs text-gray-500 mt-1">Sapporo Factory 3F（札幌站計程車約5分），北海道最大旗艦之一、含 Outlet。官網有「防災（Bousai）系列」：輕量避難背包・超保暖睡袋・淨水濾芯・折疊水袋・防風雨衣，品項比站前地下街齊全。</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/モンベル%20サッポロファクトリー店" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://www.montbell.jp/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">🔗 資料</a>
+        <a href="https://www.youtube.com/results?search_query=モンベル+防災" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <p class="font-bold">Hands 札幌店</p>
+      <p class="text-xs text-gray-500 mt-1">已從「東急ハンズ」改名 Hands、遷到札幌站前「さっぽろ東急百貨店」內（交通最無腦）。防災專區有哨子手電筒・壓縮毛巾・迷你救急包・各口味長期保存防災食，很適合買回台灣當伴手禮。</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="https://www.google.com/maps/search/ハンズ%20さっぽろ東急百貨店" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">📍 地圖</a>
+        <a href="https://hands.net/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark">🔗 資料</a>
+        <a href="https://www.youtube.com/results?search_query=ハンズ+防災グッズ" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-600">▶ 影片</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 飛安/海關提醒 -->
+  <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 shadow-sm text-sm leading-relaxed mt-6">
+    <p class="font-bold text-amber-800 mb-1">✈️ 帶回台灣（飛安・海關）提醒</p>
+    <p>工具・金屬製品一律<b>託運、不可手提</b>：多功能鉗、折疊刀、鋸子、螺絲起子、鐵鎚、登山杖、冰爪。</p>
+    <p class="mt-1"><b>絕對不可帶（連託運也不行）</b>：防狼噴霧、瓦斯罐、打火機油；加熱式防災餐的生石灰發熱包多數禁運——購買前務必看包裝標示。</p>
+  </div>
+
+  <!-- 順路建議 -->
+  <div class="bg-white rounded-2xl p-4 shadow-sm text-sm leading-relaxed mt-3">
+    <p class="font-bold text-brandDark mb-1">🗺 半日專業路線建議</p>
+    <p>東西線先去<b>免費的「札幌市民防災センター」</b>（南郷7丁目，避開 12/8）→ 另一天去 JR「八軒」站看<b>消防學校訓練塔外觀</b>＋大逛隔壁的 <b>WORKMAN 八軒店</b>；想掃防災非常食／工具再排 <b>JOYFUL AK 屯田</b>。這兩組最省時、對 EMT 團員最有收穫。</p>
+  </div>
+
+  <p class="text-center text-xs text-gray-400 mt-6">資料整理自官方網站與在地資訊，實際開放時間・展覽以官網為準</p>
+</section>
+
 <section id="view-accounting" class="main-view">
   <h2 class="font-serif text-2xl font-bold mt-5 mb-1">團體分帳 💴</h2>
   <p class="text-sm text-gray-500 mb-4">全團即時共用，誰付了什麼、最後誰要還誰，自動算</p>
@@ -948,8 +1078,6 @@ function renderDay(){
       <p class="text-sm text-gray-500 mt-1">${d.desc}</p>
       ${d.transport?`<div class="flex items-start gap-2 text-xs text-brandDark mt-3 pt-3 border-t border-[#DCE4EA]">
         <i data-lucide="route" class="w-4 h-4 mt-0.5 shrink-0"></i><span>${d.transport}</span></div>`:''}
-      ${d.budget?`<div class="flex items-start gap-2 text-xs text-brandDark mt-2">
-        <i data-lucide="wallet" class="w-4 h-4 mt-0.5 shrink-0"></i><span>${d.budget}</span></div>`:''}
     </div>
     <div class="relative pl-8">
       <div class="timeline-line absolute left-3 top-2 bottom-2 w-0.5"></div>
