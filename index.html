@@ -194,7 +194,7 @@
   </h2>
   <div class="bg-white rounded-2xl p-4 shadow-sm text-sm space-y-2">
     <p class="text-xs text-gray-500 mb-1">✈️ 四人班機（依 12/3 出發時間排序）・皆 桃園T1 ⇄ 新千歲機場國際線航廈</p>
-    <p><b>航班 玉萍：</b>越捷 去 VZ570 12/3 05:40→10:25（回程航班待補）</p>
+    <p><b>航班 玉萍：</b>去 越捷 VZ570 12/3 05:40→10:25、回 亞航 FD243 12/9 14:00→17:55（回程與高高同班）</p>
     <p><b>航班 高高：</b>亞航 去 FD242 12/3 07:30→12:00、回 FD243 12/9 14:00→17:55</p>
     <p><b>航班 阿靜：</b>華航 去 CI130 12/3 08:35→13:20、回 CI131 12/9 14:40→18:15</p>
     <p><b>航班 yoyo：</b>星宇 去 JX850 12/3 09:20→14:05、回 JX851 12/9 15:20→19:05（哩程換）</p>
@@ -691,6 +691,9 @@ const tripDaysData = {
       { time:"14:30", icon:"hotel",     title:"回 W401 暖身休息",      sub:"歇腳、避開最冷時段", category:"住宿" },
       { time:"16:30", icon:"mountain",  title:"藻岩山 纜車夜景",       sub:"點我看介紹＋小探索", category:"景點", opt:false },
       { time:"19:00", icon:"utensils",  title:"晚餐：成吉思汗烤羊",    sub:"點我看 3 家推薦", category:"餐飲", dining:"d5_dinner", opt:false },
+      { time:"備選", icon:"shield",    title:"〔備選·防災專業日〕可替代今天行程", sub:"做 EMT／消防的團員想走防災路線，今天可改成下面兩站；原本神宮／動物園／夜景保留，二選一彈性安排。完整清單見「防災」分頁", category:"景點", opt:true },
+      { time:"上午", icon:"siren",     title:"札幌市民防災センター（免費）", sub:"東西線「南郷7丁目」5分；地震・濃煙・暴風體驗＋退役消防車／救急車。⚠️週二休，今天(12/7)有開", category:"景點", opt:true, map:"札幌市民防災センター" },
+      { time:"下午", icon:"shopping-bag", title:"WORKMAN Plus 八軒", sub:"JR「八軒」站8分（消防學校旁）；難燃作業服・安全鞋・機能手套，台灣買不到", category:"購物", opt:true, map:"ワークマンプラス 札幌八軒店" },
     ]
   },
   6: {
@@ -731,7 +734,7 @@ const tripDaysData = {
       { time:"11:00", icon:"train",     title:"JR 前往新千歲機場",     sub:"約37分(¥1,150)", category:"交通" },
       { time:"11:45", icon:"utensils",  title:"機場午餐：拉麵道場",     sub:"點我看 3 家推薦", category:"餐飲", dining:"d7_lunch", opt:false },
       { time:"12:30", icon:"gift",      title:"新千歲機場 掃貨",       sub:"點我看介紹＋小探索(Royce、哆啦A夢)", category:"景點", opt:false },
-      { time:"14:00", icon:"plane",     title:"新千歲 → 桃園",        sub:"回程：高高14:00・阿靜14:40・yoyo15:20（玉萍待補），依你的班機提前到機場", category:"交通" },
+      { time:"14:00", icon:"plane",     title:"新千歲 → 桃園",        sub:"回程：玉萍・高高14:00・阿靜14:40・yoyo15:20，依你的班機提前到機場", category:"交通" },
     ]
   }
 };
