@@ -298,7 +298,7 @@
 <!-- ============================================================= -->
 <section id="view-japanese" class="main-view">
   <h2 class="font-serif text-2xl font-bold mt-5 mb-1">保命日語 🍶</h2>
-  <p class="text-sm text-gray-500 mb-4">點一下就能大聲唸出來的關鍵句</p>
+  <p class="text-sm text-gray-500 mb-4">每句右邊點 🔊 就有日語發音念給你聽（手機也能用）</p>
   <div id="phrase-container" class="space-y-5"></div>
 </section>
 
@@ -1347,12 +1347,28 @@ function renderPhrases(){
       <div class="space-y-2">
         ${g.items.map(p=>`
           <div class="bg-white rounded-2xl p-3 shadow-sm">
-            <p class="text-lg font-bold">${p.jp}</p>
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-lg font-bold">${p.jp}</p>
+              <button onclick="speakJA('${p.jp.replace(/'/g,"\\'")}')" aria-label="唸出來" class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand/10 text-brandDark active:scale-95">🔊 唸</button>
+            </div>
             <p class="text-xs text-gray-400">${p.romaji}</p>
             <p class="text-sm text-brandDark mt-1">${p.zh}</p>
           </div>`).join('')}
       </div>
     </div>`).join('');
+}
+
+/* —— 日語發音（瀏覽器內建語音，免費、免檔案、手機可用） —— */
+function speakJA(text){
+  try{
+    if(!('speechSynthesis' in window)){ showToast('此裝置不支援語音播放'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP'; u.rate = 0.85;
+    const jv = (speechSynthesis.getVoices()||[]).filter(v=>(v.lang||'').toLowerCase().replace('_','-').indexOf('ja')===0);
+    if(jv.length) u.voice = jv[0];
+    speechSynthesis.speak(u);
+  }catch(e){}
 }
 
 /* =================================================================
